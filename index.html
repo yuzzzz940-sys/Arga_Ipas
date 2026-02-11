@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edukasi Lingkungan</title>
+    <style>
+        /* --- GAYA TAMPILAN (CSS) --- */
+        body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Efek 50% Warna Biru dan 50% Foto */
+    background: linear-gradient(
+        rgba(52, 152, 219, 0.5), 
+        rgba(52, 152, 219, 0.5)
+    ), 
+    url('https://images.unsplash.com/photo-1502675135487-e971002a6adb?q=80&w=1000') no-repeat center center fixed;
+    
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+        /* Kotak Tampilan (Seperti Layar HP/App) */
+        .app-container {
+    width: 100%;
+    max-width: 600px;
+    
+    /* Mengubah putih solid menjadi putih transparan 80% */
+    background: rgba(255, 255, 255, 0.8); 
+    
+    /* Opsional: Menambahkan sedikit blur agar lebih estetik di atas background foto */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    
+    min-height: 80vh;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    padding: 20px;
+}
+
+
+        /* Judul */
+        h1, h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+
+        /* --- LOGIKA LAYAR (SCREEN) --- */
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- TOMBOL NAVIGASI ATAS (BARU) --- */
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .btn-top {
+            padding: 8px 15px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            color: #555;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-top:hover {
+            background-color: #e2e6ea;
+            color: #000;
+        }
+
+        /* --- TOMBOL MENU UTAMA --- */
+        .menu-btn {
+            display: block;
+            width: 100%;
+            padding: 20px;
+            margin: 15px 0;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: left;
+        }
+
+        .menu-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-air { background: linear-gradient(to right, #2193b0, #6dd5ed); }
+        .btn-tanah { background: linear-gradient(to right, #d38312, #a83279); }
+        .btn-udara { background: linear-gradient(to right, #bdc3c7, #2c3e50); }
+
+        /* --- TOMBOL KEMBALI --- */
+        .btn-back {
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            text-align: center;
+        }
+        .btn-back:hover {
+            background-color: #c0392b;
+        }
+
+        /* --- KONTEN & PROFIL --- */
+        .content {
+            line-height: 1.8;
+            color: #555;
+            text-align: justify;
+        }
+        
+        /* Gaya Khusus Halaman About */
+        .profile-card {
+            background: linear-gradient(to bottom right, #ffffff, #f0f0f0);
+            border: 1px solid #ddd;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #4facfe;
+            margin-bottom: 15px;
+            background-color: #eee;
+        }
+
+        .profile-info h3 { margin: 10px 0 5px 0; color: #222; }
+        .profile-info p { margin: 5px 0; color: #666; font-size: 15px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div id="screen-menu" class="screen active">
+            
+            <div class="nav-header">
+                <button class="btn-top" onclick="pindahKe('screen-menu')">
+                    Daftar Artikel
+                </button>
+                <button class="btn-top" onclick="pindahKe('screen-about')">
+                    👤 About
+                </button>
+            </div>
+
+            <h1>🌍 Edukasi Lingkungan</h1>
+            <p style="text-align: margin-bottom: 30px;">Pencemaran lingkungan adalah perubahan besar pada kondisi alam akibat masuknya polutan yang melebihi batas toleransi ekosistem. Fenomena ini mencakup kontaminasi pada udara, air, dan tanah yang secara sistematis merusak rantai makanan serta kesehatan manusia.</p>
+            <br>
+            
+            <button class="menu-btn btn-air" onclick="pindahKe('screen-air')">
+                💧 Pencemaran Air
+            </button>
+            
+            <button class="menu-btn btn-tanah" onclick="pindahKe('screen-tanah')">
+                🌱 Pencemaran Tanah
+            </button>
+            
+            <button class="menu-btn btn-udara" onclick="pindahKe('screen-udara')">
+                💨 Pencemaran Udara
+            </button>
+        </div>
+
+        <div id="screen-about" class="screen">
+            <h2>Tentang Pembuat</h2>
+            
+            <div class="profile-card">
+                <img src="arga.jpg" alt="Foto Profil" class="profile-img" onerror="this.src='https://via.placeholder.com/150?text=Foto+Anda'">
+                
+                <div class="profile-info">
+                    <h3>M. Alief Arga Fabyano</h3>
+                    <p><strong>Absen :</strong> 14</p>
+                    <p><strong>Kelas :</strong> XII PPL 1</p>
+                    <p><strong>Sekolah :</strong> SMK Informatika CBI</p>
+                    <hr style="border: 0; border-top: 1px solid #ddd; margin: 15px 0;">
+                    <p><em>"WEB ini dibuat sebagai tugas mata pelajaran IPAS untuk meningkatkan kesadaran lingkungan."</em></p>
+                </div>
+            </div>
+
+            <button class="btn-back" onclick="pindahKe('screen-menu')">⬅ Kembali ke Menu</button>
+        </div>
+
+        <div id="screen-air" class="screen">
+            <h2>💧 Pencemaran Air</h2>
+            <img src="air.jpg" alt="Pencemaran Air" style="width:100%; border-radius:10px; margin-bottom:20px;">
+
+            <div class="content">
+                <header>
+    <p><strong>Penulis:</strong> Dr. Aris Setiawan</p>
+    <p><strong>Lokasi Pengamatan:</strong> Daerah Aliran Sungai Citarum, Jawa Barat</p>
+    <p><strong>Tanggal Penulisan:</strong> 17 Februari 2024</p>
+</header>
+
+<hr>
+
+<h3>Apa Itu Pencemaran Air?</h3>
+<p>
+    Pencemaran air merupakan salah satu tantangan lingkungan paling serius yang dihadapi umat manusia di abad modern ini. Air adalah elemen vital yang menjadi fondasi bagi seluruh bentuk kehidupan di Bumi, namun ironisnya, sumber daya yang sangat berharga ini terus mengalami degradasi kualitas akibat aktivitas manusia yang tidak bertanggung jawab. Secara definisi, pencemaran air terjadi ketika zat-zat berbahaya, baik berupa bahan kimia, mikroorganisme, maupun limbah padat, masuk ke dalam badan air seperti sungai, danau, lautan, hingga air tanah. Masuknya polutan ini menyebabkan perubahan karakteristik fisik, kimia, dan biologis air, sehingga air tersebut tidak lagi layak untuk dikonsumsi, digunakan untuk keperluan pertanian, atau bahkan untuk mendukung kehidupan ekosistem di dalamnya.
+</p>
+
+                <p>
+                    Penyebab utama dari krisis ini sangatlah beragam, namun sebagian besar berakar pada pola konsumsi dan produksi manusia. Limbah industri sering kali menjadi terdakwa utama, di mana pabrik-pabrik membuang sisa operasional yang mengandung logam berat beracun seperti merkuri, timbal, dan kadmium langsung ke aliran sungai tanpa melalui proses pengolahan yang benar. Di sisi lain, limbah domestik dari sektor rumah tangga juga memberikan kontribusi yang sangat signifikan. Penggunaan deterjen berbahan kimia keras, pembuangan sampah plastik ke selokan, hingga sistem pembuangan kotoran yang tidak terintegrasi menyebabkan air di wilayah perkotaan menjadi keruh dan berbau menyengat. Selain itu, sektor pertanian juga memiliki sisi gelap melalui penggunaan pupuk kimia dan pestisida yang berlebihan. Ketika hujan turun, zat-zat kimia tersebut hanyut ke sungai dan menyebabkan fenomena eutrofikasi, yaitu ledakan pertumbuhan tanaman air yang menghabiskan cadangan oksigen sehingga membunuh ikan-ikan di bawahnya.
+                </p>
+
+                <p>
+                    Dampak yang ditimbulkan oleh pencemaran air sungguh mengerikan dan bersifat domino. Dari sisi kesehatan manusia, air yang tercemar merupakan sarang bagi berbagai patogen penyebab penyakit mematikan seperti kolera, disentri, dan tipus. Paparan jangka panjang terhadap air yang terkontaminasi logam berat bahkan dapat menyebabkan kerusakan organ permanen, gangguan saraf, hingga risiko kanker. Bagi lingkungan, pencemaran air menghancurkan keanekaragaman hayati; terumbu karang mati, ikan-ikan kehilangan habitat, dan rantai makanan terputus. Selain itu, secara ekonomi, pencemaran air membuat biaya pembersihan air bersih menjadi sangat mahal, merugikan sektor perikanan, dan menurunkan kualitas hidup masyarakat yang tinggal di bantaran sungai. Kita sedang berada di titik di mana krisis air bersih bukan lagi ancaman masa depan, melainkan kenyataan pahit yang sudah mulai kita rasakan hari ini.
+                </p>
+
+                <p>
+                    Oleh karena itu, sebelum semuanya terlambat, mari kita bangun kesadaran kolektif untuk berhenti mencemari air sekarang juga. Perubahan besar selalu dimulai dari langkah-langkah kecil di rumah kita sendiri. Kita bisa mulai dengan tidak membuang sampah sekecil apa pun ke aliran air, mengurangi penggunaan plastik sekali pakai, dan beralih ke produk pembersih yang ramah lingkungan. Bagi para pelaku industri, kewajiban mengelola limbah bukan sekadar aturan hukum, melainkan tanggung jawab moral bagi generasi mendatang. Ingatlah bahwa air yang kita cemari hari ini adalah air yang akan diminum oleh anak cucu kita di masa depan. Mari kita jaga kemurnian air, lindungi sungai kita, dan lestarikan laut kita. Air yang bersih adalah cermin dari peradaban yang bersih. Sayangi lingkunganmu, jangan biarkan setetes pun air tercemar oleh kelalaian kita, karena menjaga air berarti menjaga kehidupan itu sendiri.
+                </p>
+                
+                <p style="background: #e1f5fe; padding: 15px; border-radius: 10px; border-left: 5px solid #2193b0;">
+                    <strong>Ajakan:</strong> Mari menjadi pahlawan lingkungan hari ini. Gunakan air secukupnya dan pastikan tidak ada limbah berbahaya yang keluar dari rumah Anda menuju selokan. Satu tindakan kecil Anda adalah nafas bagi bumi.
+                </p>
+            </div>
+            <button class="btn-back" onclick="pindahKe('screen-menu')">⬅ Kembali ke Menu</button>
+        </div>
+
+        <div id="screen-tanah" class="screen">
+          
+            <h2>Pencemaran Tanah</h2>
+                            <img src="7.jpg" alt="Pencemaran Air" style="width:100%; border-radius:10px; margin-bottom:20px;">
+
+            <div class="content">
+<header>
+    <p><strong>Penulis :</strong> M. Alief Arga Fabyano</p>
+    <p><strong>Lokasi Pengamatan :</strong> Daerah Warung warung ceuri, Parungkuda</p>
+    <p><strong>Tanggal Penulisan:</strong> 11 Februari 2026</p>
+</header>
+
+<hr>
+                <h3>Apa Itu Pencemaran Tanah?</h3>
+                <p>
+        Pencemaran tanah merupakan kondisi di mana bahan kimia buatan manusia masuk dan mengubah lingkungan tanah alami secara sistematis. Berbeda dengan pencemaran udara atau air yang sering kali terlihat secara kasat mata, pencemaran tanah sering kali terjadi secara tersembunyi di bawah permukaan, namun dampaknya jauh lebih persisten dan sulit untuk dipulihkan. Tanah adalah fondasi dari seluruh ekosistem darat; ia adalah tempat di mana tumbuhan menyerap nutrisi dan tempat di mana air tanah disimpan. Ketika tanah terkontaminasi oleh zat asing, seluruh rantai kehidupan yang bergantung padanya akan ikut terancam. Fenomena ini bukan sekadar masalah estetika lingkungan yang kotor, melainkan ancaman serius bagi ketahanan pangan dan kesehatan manusia dalam jangka panjang karena tanah yang rusak tidak akan mampu lagi menyangga kehidupan dengan baik.
+    </p>
+
+    <p>
+        Penyebab utama dari rusaknya struktur tanah ini sangatlah kompleks, namun sampah plastik dan limbah Bahan Berbahaya dan Beracun (B3) menjadi aktor utamanya. Sampah plastik yang kita buang sembarangan membutuhkan waktu ratusan tahun untuk terurai, dan selama proses tersebut, plastik melepaskan mikroplastik yang merusak pori-pori tanah dan menghambat infiltrasi air. Di sisi lain, limbah B3 dari aktivitas industri seperti logam berat, minyak sisa, dan zat kimia berbahaya sering kali merembes ke dalam tanah akibat pengelolaan yang buruk. Selain itu, penggunaan pestisida dan pupuk kimia yang berlebihan dalam sektor pertanian juga berperan besar dalam membunuh mikroorganisme baik yang seharusnya menjaga kesuburan tanah secara alami. Akumulasi dari semua zat polutan ini menciptakan lapisan tanah yang jenuh akan racun, mematikan cacing tanah sebagai dekomposer alami, dan mengubah tingkat keasaman tanah hingga mencapai titik yang ekstrem.
+    </p>
+
+    <p>
+        Dampak yang ditimbulkan oleh pencemaran tanah sangatlah luas dan merusak secara permanen jika tidak segera ditangani. Tanah yang telah tercemar akan kehilangan produktivitasnya secara drastis, menyebabkan tanaman sulit tumbuh atau bahkan mati sebelum berkembang. Lebih berbahaya lagi, tanaman yang berhasil bertahan hidup di tanah tercemar cenderung menyerap zat-zat beracun tersebut ke dalam jaringan tubuhnya. Ketika hasil panen tersebut dikonsumsi oleh manusia atau hewan, terjadi proses bioakumulasi yang dapat memicu berbagai penyakit kronis seperti kerusakan ginjal, gangguan hati, hingga kanker. Selain itu, polutan di dalam tanah tidak akan menetap di satu tempat; melalui bantuan air hujan, racun-racun tersebut akan terbawa masuk ke dalam lapisan akuifer, mencemari cadangan air tanah yang kita gunakan untuk minum sehari-hari. Ekosistem yang rusak ini pada akhirnya akan menciptakan lahan kritis yang gersang dan tidak lagi bernilai secara ekonomi maupun lingkungan.
+    </p>
+
+    <p>
+        Mengingat dampak buruk yang begitu nyata, sudah saatnya kita mengambil langkah berani untuk menghentikan perusakan tanah ini sebelum terlambat. Kita harus menyadari bahwa tanah adalah warisan yang terbatas dan tidak dapat diperbarui dalam waktu singkat. Langkah awal yang paling sederhana adalah dengan mulai mempraktikkan pemilahan sampah dari rumah, memastikan sampah anorganik seperti plastik dan kaleng tidak berakhir tertimbun di dalam tanah. Hindari membuang baterai bekas, oli, atau sisa cat sembarangan karena zat kimia di dalamnya sangat mematikan bagi struktur tanah. Dukunglah praktik pertanian organik yang lebih ramah terhadap ekosistem tanah dan kurangi ketergantungan pada bahan kimia sintetis. Masa depan ketahanan pangan kita sangat bergantung pada kesehatan tanah yang kita injak hari ini.
+    </p>
+
+    <p style="background: #fff3e0; padding: 15px; border-radius: 10px; border-left: 5px solid #d38312;">
+        <strong>Ajakan:</strong> Mari kita kembalikan kehijauan bumi dengan menjaga kesuburan tanahnya. Berhentilah membuang sampah plastik sembarangan dan mulailah menghargai tanah sebagai sumber kehidupan. Ingatlah, tanah yang sehat akan menghasilkan kehidupan yang kuat. Mari bertindak sekarang untuk tanah yang lebih baik!
+    </p>
+            </div>
+            <button class="btn-back" onclick="pindahKe('screen-menu')">⬅ Kembali ke Menu</button>
+        </div>
+
+        <div id="screen-udara" class="screen">
+            <h2>💨 Pencemaran Udara</h2>
+            <img src="udara.jpg" alt="Pencemaran Air" style="width:100%; border-radius:10px; margin-bottom:20px;">
+
+            <div class="content">
+                <header>
+    <p><strong>Penulis:</strong> Ir. Maya Kusuma, M.Sc.</p>
+    <p><strong>Lokasi Pengamatan:</strong> Stasiun Pemantauan Kualitas Udara, Jakarta Pusat</p>
+    <p><strong>Tanggal Penulisan:</strong> 7 juni 2023</p>
+</header>
+
+<hr>
+
+<h3>Apa Itu Pencemaran Udara?</h3>
+<p>
+    Pencemaran udara adalah salah satu krisis lingkungan paling mematikan di era industri ini, di mana kehadiran substansi fisik, kimia, atau biologi di atmosfer bumi telah mencapai tingkat yang membahayakan kesehatan makhluk hidup. Udara yang seharusnya menjadi sumber energi bagi setiap napas kita, kini telah terkontaminasi oleh campuran gas berbahaya dan partikel halus yang tidak kasat mata. Masalah ini bukan hanya sekadar tentang langit yang terlihat kusam atau kabut asap yang mengganggu pemandangan, melainkan tentang perubahan komposisi kimiawi atmosfer yang secara perlahan merusak sistem pendukung kehidupan di planet ini. Ketika udara yang kita hirup setiap detik mengandung racun, maka seluruh sistem tubuh manusia dan keseimbangan alam sedang berada dalam ancaman besar yang sering kali kita abaikan hingga dampaknya terasa secara fatal.
+</p>
+
+
+    <p>
+        Penyebab utama dari rusaknya kualitas udara kita sebagian besar berasal dari ambisi mobilitas dan aktivitas ekonomi manusia. Emisi gas buang dari kendaraan bermotor, seperti karbon monoksida, nitrogen oksida, dan hidrokarbon, menjadi penyumbang polusi terbesar di wilayah perkotaan yang padat. Selain itu, sektor industri melalui cerobong-cerobong pabrik raksasa melepaskan sulfur dioksida dan materi partikulat (PM2.5) yang sangat kecil sehingga mampu menembus jauh ke dalam paru-paru manusia. Pembakaran sampah secara terbuka di lingkungan pemukiman serta kebakaran hutan berskala besar juga menambah beban atmosfer dengan melepaskan karbon dioksida dan asap tebal yang mengandung karbon hitam. Jangan lupakan pula penggunaan bahan kimia di rumah tangga seperti CFC pada pendingin ruangan tua atau semprotan aerosol yang berkontribusi pada penipisan lapisan ozon, pelindung alami bumi dari radiasi ultraviolet yang mematikan.
+    </p>
+
+    <p>
+        Dampak dari pencemaran udara menyentuh setiap aspek kehidupan, mulai dari kesehatan individu hingga stabilitas iklim global. Bagi manusia, paparan udara kotor secara terus-menerus adalah pemicu utama penyakit pernapasan akut seperti asma, bronkitis, hingga kanker paru-paru. Bahkan, penelitian terbaru menunjukkan bahwa polusi udara berkontribusi pada penyakit jantung dan stroke karena partikel halus dapat masuk ke dalam aliran darah. Di skala global, akumulasi gas rumah kaca menyebabkan pemanasan global yang memicu perubahan iklim ekstrem, mencairnya es di kutub, dan naiknya permukaan air laut. Selain itu, fenomena hujan asam yang disebabkan oleh polusi udara dapat merusak ekosistem hutan, menurunkan kualitas air di danau, serta mempercepat korosi pada bangunan dan infrastruktur bersejarah, menciptakan kerugian material dan lingkungan yang sangat besar.
+    </p>
+    </p>
+
+    <p>
+        Oleh karena itu, tindakan nyata untuk memulihkan kualitas udara tidak bisa lagi ditunda. Kita harus mulai mengubah cara kita bergerak dan beraktivitas demi udara yang lebih bersih. Langkah nyata bisa dimulai dengan beralih menggunakan transportasi umum, bersepeda, atau berjalan kaki untuk jarak dekat guna mengurangi jejak karbon pribadi. Menanam pohon di sekitar lingkungan rumah bukan hanya mempercantik suasana, tetapi juga membantu menyediakan penyaring udara alami yang efektif menyerap polutan. Selain itu, berhentilah membakar sampah di ruang terbuka dan mulailah beralih ke sumber energi yang lebih bersih serta ramah lingkungan. Kesadaran untuk merawat atmosfer adalah investasi terbaik yang bisa kita berikan untuk kesehatan diri sendiri dan generasi masa depan yang berhak menghirup udara segar tanpa rasa takut.
+    </p>
+
+    <p style="background: #eceff1; padding: 15px; border-radius: 10px; border-left: 5px solid #2c3e50;">
+        <strong>Ajakan:</strong> Langit yang biru dan udara yang segar adalah warisan yang harus kita jaga. Mari berkomitmen untuk mengurangi emisi dari sekarang. Gunakan transportasi ramah lingkungan dan tanamlah setidaknya satu pohon untuk napas dunia yang lebih lega. Ingat, saat Anda melindungi udara, Anda sedang melindungi setiap detak jantung di bumi ini!
+    </p>
+            </div>
+            <button class="btn-back" onclick="pindahKe('screen-menu')">⬅ Kembali ke Menu</button>
+        </div>
+
+    </div>
+
+    <script>
+        // Fungsi untuk pindah layar
+        function pindahKe(idTujuan) {
+            // Sembunyikan semua layar
+            const semuaLayar = document.querySelectorAll('.screen');
+            semuaLayar.forEach(layar => {
+                layar.classList.remove('active');
+            });
+
+            // Munculkan layar tujuan
+            const layarTujuan = document.getElementById(idTujuan);
+            if (layarTujuan) {
+                layarTujuan.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
